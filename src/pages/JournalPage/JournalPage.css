@@ -1,0 +1,43 @@
+.journal-page {
+  padding: 48px 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.journal-page__card {
+  background: var(--bg-surface);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  padding: 40px 44px;
+  max-width: 520px;
+  width: 100%;
+}
+
+.journal-page__badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+}
+
+.journal-page__card h1 {
+  font-size: 32px;
+  margin: 10px 0 12px;
+}
+
+.journal-page__card p {
+  color: var(--text-muted);
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.journal-page__btn {
+  display: inline-block;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 13px 26px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-btn);
+}

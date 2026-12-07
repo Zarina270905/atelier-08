@@ -1,0 +1,48 @@
+.contact-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 25, 52, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.contact-modal {
+  background: var(--bg-surface);
+  border-radius: 18px;
+  max-width: 400px;
+  width: 100%;
+  padding: 28px;
+}
+
+.contact-modal h2 {
+  margin-bottom: 16px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-form input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #dddddd;
+}
+
+.contact-form button {
+  background: var(--primary);
+  color: #ffffff;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.contact-ok {
+  color: var(--primary);
+  font-weight: 600;
+  padding: 16px 0;
+}

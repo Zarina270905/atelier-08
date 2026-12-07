@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-page: #f5f2ff;
+  --bg-surface: #ffffff;
+  --primary: #6741b2;
+  --primary-hover: #56349a;
+  --accent-peach: #ea9f9c;
+  --text-dark: #231934;
+  --text-muted: #766f87;
+  --shadow-soft: 0 8px 24px rgba(35, 25, 52, 0.08);
+  --shadow-btn: 0 6px 16px rgba(103, 65, 178, 0.25);
+  --radius-header: 14px;
+  --radius-card: 14px;
+  --radius-art: 44px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}

@@ -1,43 +1,219 @@
+
 .materials-page {
-  padding: 48px 24px;
-  display: flex;
-  justify-content: center;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 64px 24px 90px;
 }
 
-.materials-page__card {
-  background: var(--bg-surface);
-  border-radius: 24px;
-  box-shadow: var(--shadow-soft);
-  padding: 40px 44px;
-  max-width: 520px;
-  width: 100%;
+.materials-page__intro {
+  max-width: 650px;
+  margin-bottom: 42px;
 }
 
-.materials-page__badge {
-  font-size: 12px;
-  font-weight: 700;
+.materials-page__eyebrow {
   color: var(--primary);
-  letter-spacing: 0.04em;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
 }
 
-.materials-page__card h1 {
-  font-size: 32px;
-  margin: 10px 0 12px;
+.materials-page__intro h1 {
+  margin: 16px 0;
+  color: var(--text-main);
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.1;
 }
 
-.materials-page__card p {
+.materials-page__intro p {
+  max-width: 550px;
   color: var(--text-muted);
   font-size: 16px;
-  margin-bottom: 28px;
+  line-height: 1.7;
 }
 
-.materials-page__btn {
-  display: inline-block;
-  background: var(--primary);
-  color: #ffffff;
+.materials-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 22px;
+}
+
+.material-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.material-card__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 230px;
+  overflow: hidden;
+  border-radius: 20px;
+  transition: transform 0.25s ease;
+}
+
+.material-card:hover .material-card__visual {
+  transform: translateY(-4px);
+}
+
+.material-card--wood {
+  background: #e7d6c1;
+  color: #806344;
+}
+
+.material-card--stone {
+  background: #dedbd5;
+  color: #77736b;
+}
+
+.material-card--glass {
+  background: #dce8e8;
+  color: #64898a;
+}
+
+.material-card--metal {
+  background: #d9dce1;
+  color: #69727f;
+}
+
+.material-card--textile {
+  background: #e9dce2;
+  color: #986e82;
+}
+
+.material-card--paper {
+  background: #f0e5d3;
+  color: #9c805e;
+}
+
+.material-card__symbol {
+  font-family: Georgia, serif;
+  font-size: 130px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.material-card__number {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.material-card__plus {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+  font-size: 23px;
+  transition: transform 0.2s ease;
+}
+
+.material-card:hover .material-card__plus {
+  transform: rotate(45deg);
+}
+
+.material-card__info {
+  padding: 15px 2px 0;
+}
+
+.material-card__info h2 {
+  margin: 0 0 6px;
+  color: var(--text-main);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.material-card__info p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.material-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(25, 22, 30, 0.48);
+}
+
+.material-modal__content {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  padding: 44px;
+  border-radius: 24px;
+  background: var(--bg-surface, #fff);
+  box-shadow: var(--shadow-soft);
+}
+
+.material-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.material-modal__content h2 {
+  margin: 18px 0 8px;
+  color: var(--text-main);
+  font-size: 30px;
+}
+
+.material-modal__subtitle {
+  color: var(--primary);
   font-size: 13px;
   font-weight: 600;
-  padding: 13px 26px;
-  border-radius: 10px;
-  box-shadow: var(--shadow-btn);
+}
+
+.material-modal__content p {
+  margin-top: 22px;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+  .materials-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .materials-page {
+    padding: 42px 18px 65px;
+  }
+
+  .materials-page__grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .material-card__visual {
+    min-height: 220px;
+  }
+
+  .material-modal__content {
+    padding: 36px 26px;
+  }
 }
